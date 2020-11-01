@@ -5,7 +5,7 @@
 ### Setup
 * Eclipse -> new Java project;
 * Create `User Library` and name it as `Spring` and import all spring jar's along with apache-commons-lang jar;
-## BeanFactory
+## Basic BeanFactory with ApplicationContext
 * Create `spring.xml` in the root directory add DTD definition to the XML. 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,5 +34,5 @@ public class Triangle {
    }
 }
 ```
-
+### ApplictionContext with Property inititalization
 
