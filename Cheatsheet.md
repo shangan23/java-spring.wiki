@@ -1,2 +1,38 @@
 # Spring Framework
 * **Dependency Injection** is an Interface class `Shape` to create an object and that object has a method `drawMethod(shape type)` which takes implemented classes `Triangle & Circle` object as a parameter to handle the request dynamically. [Understanding Dependency Injection](https://youtu.be/GB8k2-Egfv0)
+* Spring relies on `spring.xml`
+***
+### Setup
+* Eclipse -> new Java project;
+* Create `User Library` and name it as `Spring` and import all spring jar's along with apache-commons-lang jar;
+## BeanFactory
+* Create `spring.xml` in the root directory add DTD definition to the XML. 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+        "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+<beans>
+   <bean id="triangle" class="org.shangan.Triangle"></bean>
+</beans>
+```
+* Create a class `DrawingApp` with a void main method; 
+```java
+public class DrawingApp {
+  public static void main(String[] args) {
+        System.out.println("Drawing APP");
+	ApplicationContext factory = new ClassPathXmlApplicationContext("spring.xml");
+	Triangle triangle = (Triangle) factory.getBean("triangle");
+	triangle.draw();
+  }
+}
+```
+* Create a class `Triangle` with a void main method; 
+```java
+public class Triangle {
+   public void draw() {
+	System.out.println("Triangle Draw Method");
+   }
+}
+```
+
+
