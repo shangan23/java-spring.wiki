@@ -68,3 +68,23 @@ public void draw() {
    <property name="Y" value="20"></property>
 </bean>
 ```
+### ApplictionContext with Constructor injection
+* `Triangle.java`
+```java
+public Triangle(Integer x, Integer y) {
+	this.X = x;
+	this.Y = y;
+}
+```
+* `spring.xml` - constructor-arg accepts `type`,`index`
+```xml
+<bean id="triangle" class="org.shangan.Triangle">
+	<constructor-arg index="1" value="0" />
+	<constructor-arg index="0" value="20" />
+</bean>
+<! -- or -->
+<bean id="triangle" class="org.shangan.Triangle">
+	<constructor-arg type="java.lang.Integer" value="0" />
+	<constructor-arg type="java.lang.Integer" value="20" />
+</bean>
+```
