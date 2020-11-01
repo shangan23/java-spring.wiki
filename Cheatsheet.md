@@ -88,3 +88,28 @@ public Triangle(Integer x, Integer y) {
 	<constructor-arg type="java.lang.Integer" value="20" />
 </bean>
 ```
+### Object Injection
+* Create a class `Point` with X and Y class members
+* `Triangle.java`
+```java
+private Point PointA;
+public Point getPointA() {
+	return PointA;
+}
+public void setPointA(Point pointA) {
+	PointA = pointA;
+}
+public void draw() {
+	System.out.println("Point X:" + PointA.getX() + " Y: " + PointA.getY());
+}
+```
+* `spring.xml`
+```xml
+<bean id="triangle" class="org.shangan.Triangle">
+   <property name="PointA" ref="zeroPoint"/>
+</bean>
+<bean id="zeroPoint" class="org.shangan.Point">
+    <property name="X" value="0"/>
+    <property name="Y" value="0"/>
+</bean>
+```
